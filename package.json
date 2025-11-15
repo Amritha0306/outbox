@@ -1,0 +1,47 @@
+{
+  "name": "outboxexp-backend",
+  "version": "1.0.0",
+  "description": "Onebox Email Aggregator MVP with Gemini AI",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "nodemon src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "postman": "echo 'Import postman_collection.json into Postman'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@elastic/elasticsearch": "^8.11.0",
+    "@google/generative-ai": "^0.24.1",
+    "@slack/webhook": "^7.0.1",
+    "axios": "^1.6.2",
+    "chromadb": "^1.7.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "imap": "^0.8.19",
+    "mailparser": "^3.6.5",
+    "nodemailer": "^7.0.10",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/imap": "^0.8.40",
+    "@types/jest": "^29.5.14",
+    "@types/mailparser": "^3.4.6",
+    "@types/node": "^20.19.25",
+    "@types/nodemailer": "^7.0.3",
+    "@types/uuid": "^9.0.7",
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

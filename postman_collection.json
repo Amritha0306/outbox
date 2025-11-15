@@ -1,0 +1,194 @@
+{
+  "info": {
+    "name": "Onebox Email Aggregator API",
+    "description": "Complete API collection for Onebox Email Aggregator MVP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Search Emails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/search?query=&accountId=&folder=&category=",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", "search"],
+          "query": [
+            {
+              "key": "query",
+              "value": "",
+              "description": "Search query (searches subject, body, from)"
+            },
+            {
+              "key": "accountId",
+              "value": "",
+              "description": "Filter by account ID (account_1, account_2)"
+            },
+            {
+              "key": "folder",
+              "value": "",
+              "description": "Filter by folder (e.g., INBOX)"
+            },
+            {
+              "key": "category",
+              "value": "",
+              "description": "Filter by category (Interested, Meeting Booked, etc.)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Search Interested Emails",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/search?category=Interested",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", "search"],
+          "query": [
+            {
+              "key": "category",
+              "value": "Interested"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Email by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:emailId",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":emailId"],
+          "variable": [
+            {
+              "key": "emailId",
+              "value": "your-email-id-here"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Email Category",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"Interested\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:emailId/category",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":emailId", "category"],
+          "variable": [
+            {
+              "key": "emailId",
+              "value": "your-email-id-here"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Generate Suggested Reply (RAG)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/emails/:emailId/suggest-reply",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "emails", ":emailId", "suggest-reply"],
+          "variable": [
+            {
+              "key": "emailId",
+              "value": "your-email-id-here"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Add Knowledge Entry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"When customers ask about our refund policy, inform them we offer 30-day money-back guarantee.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/knowledge/add",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "knowledge", "add"]
+        }
+      }
+    },
+    {
+      "name": "Search Knowledge Base",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"pricing information\",\n  \"topK\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/knowledge/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["api", "knowledge", "search"]
+        }
+      }
+    }
+  ]
+}
